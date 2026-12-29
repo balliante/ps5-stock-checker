@@ -1,0 +1,70 @@
+{
+  "price_min": 470,
+  "price_max": 600,
+  "currency": "GBP",
+  "retailers": [
+    {
+      "name": "Amazon UK",
+      "enabled": true,
+      "urls": [
+        "https://www.amazon.co.uk/dp/B0CL5KNB9M",
+        "https://www.amazon.co.uk/dp/B0CL61F39H"
+      ],
+      "in_stock_patterns": ["Add to Basket", "Add to basket", "In stock", "in stock"],
+      "out_of_stock_patterns": ["Currently unavailable", "currently unavailable", "out of stock"],
+      "price_pattern": "£(\\d+[,.]?\\d*)"
+    },
+    {
+      "name": "Argos",
+      "enabled": true,
+      "urls": [
+        "https://www.argos.co.uk/product/4310818",
+        "https://www.argos.co.uk/product/4310817"
+      ],
+      "in_stock_patterns": ["Add to trolley", "Add to Trolley", "add-to-trolley"],
+      "out_of_stock_patterns": ["Sorry", "out of stock", "unavailable", "Sold out"],
+      "price_pattern": "£(\\d+[,.]?\\d*)"
+    },
+    {
+      "name": "Currys",
+      "enabled": true,
+      "urls": [
+        "https://www.currys.co.uk/products/sony-playstation-5-slim-console-379702.html",
+        "https://www.currys.co.uk/products/sony-playstation-5-slim-digital-edition-console-379703.html"
+      ],
+      "in_stock_patterns": ["Add to basket", "Add to Basket", "addToBasket"],
+      "out_of_stock_patterns": ["out of stock", "Out of Stock", "coming soon", "Coming Soon"],
+      "price_pattern": "£(\\d+[,.]?\\d*)"
+    },
+    {
+      "name": "Smyths Toys",
+      "enabled": true,
+      "urls": [
+        "https://www.smythstoys.com/uk/en-gb/video-games-and-tablets/playstation-5/playstation-5-consoles/c/SM060401"
+      ],
+      "in_stock_patterns": ["Add to Cart", "Add To Cart", "addToCart", "In Stock"],
+      "out_of_stock_patterns": ["Out of Stock", "out of stock", "Notify Me", "notify me"],
+      "price_pattern": "£(\\d+[,.]?\\d*)"
+    },
+    {
+      "name": "GAME",
+      "enabled": true,
+      "urls": [
+        "https://www.game.co.uk/playstation-5/consoles"
+      ],
+      "in_stock_patterns": ["Add to Basket", "Add to basket", "addToBasket", "Buy now"],
+      "out_of_stock_patterns": ["OUT OF STOCK", "Out of Stock", "out of stock", "Sold Out"],
+      "price_pattern": "£(\\d+[,.]?\\d*)"
+    },
+    {
+      "name": "PlayStation Direct",
+      "enabled": true,
+      "urls": [
+        "https://direct.playstation.com/en-gb/buy-consoles/playstation-5-console"
+      ],
+      "in_stock_patterns": ["Add to Cart", "Add to cart", "addToCart"],
+      "out_of_stock_patterns": ["Out of Stock", "out of stock", "Sold Out", "Not Available"],
+      "price_pattern": "£(\\d+[,.]?\\d*)"
+    }
+  ]
+}
