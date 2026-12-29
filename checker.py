@@ -7,6 +7,7 @@ import hashlib
 import urllib.request
 import urllib.error
 import urllib.parse
+import subprocess
 
 CONFIG_FILE = os.path.join(os.path.dirname(__file__), "config.json")
 STATE_FILE = os.path.join(os.path.dirname(__file__), "last_state.json")
@@ -23,6 +24,8 @@ HEADERS = {
     "Connection": "keep-alive",
     "Cache-Control": "no-cache",
 }
+
+BROWSER_RETAILERS = {"Argos", "Currys", "GAME"}
 
 
 def load_config():
@@ -50,6 +53,43 @@ def fetch_page(url):
             return resp.read().decode(charset, errors="replace")
     except (urllib.error.URLError, urllib.error.HTTPError, OSError) as exc:
         print(f"  [WARN] Failed to fetch {url}: {exc}")
+        return None
+
+
+def fetch_page_browser(url):
+    script = """
+const {{ chromium }} = require('playwright');
+(async () => {{
+    const browser = await chromium.launch({{ headless: true }});
+    const context = await browser.newContext({{
+        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        locale: 'en-GB',
+    }});
+    const page = await context.newPage();
+    try {{
+        await page.goto('{url}', {{ waitUntil: 'domcontentloaded', timeout: 20000 }});
+        await page.waitForTimeout(3000);
+        const html = await page.content();
+        process.stdout.write(html);
+    }} catch (e) {{
+        process.stderr.write('Browser fetch error: ' + e.message);
+        process.exit(1);
+    }} finally {{
+        await browser.close();
+    }}
+}})();
+""".format(url=url.replace("'", "\\'"))
+    try:
+        result = subprocess.run(
+            ["node", "-e", script],
+            capture_output=True, text=True, timeout=30,
+        )
+        if result.returncode == 0 and result.stdout:
+            return result.stdout
+        print(f"  [WARN] Browser fetch failed for {url}: {result.stderr.strip()}")
+        return None
+    except (subprocess.TimeoutExpired, FileNotFoundError) as exc:
+        print(f"  [WARN] Browser fetch failed for {url}: {exc}")
         return None
 
 
@@ -101,6 +141,10 @@ def check_retailer(retailer, config, state, bot_token, chat_id):
         return
 
     print(f"[CHECK] {name}")
+    use_browser = name in BROWSER_RETAILERS
+    if use_browser:
+        print(f"  Using headless browser (anti-bot protected site)")
+
     price_min = config["price_min"]
     price_max = config["price_max"]
 
@@ -108,7 +152,11 @@ def check_retailer(retailer, config, state, bot_token, chat_id):
         url_key = hashlib.md5(url.encode()).hexdigest()[:12]
         print(f"  Checking: {url}")
 
-        html = fetch_page(url)
+        if use_browser:
+            html = fetch_page_browser(url)
+        else:
+            html = fetch_page(url)
+
         if not html:
             continue
 
