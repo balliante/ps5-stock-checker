@@ -104,13 +104,61 @@ def extract_price(html, pattern):
     return prices
 
 
+def check_jsonld_availability(html):
+    """Check JSON-LD structured data for product availability."""
+    try:
+        ld_blocks = re.findall(
+            r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+            html, re.DOTALL | re.IGNORECASE,
+        )
+        for block in ld_blocks:
+            try:
+                data = json.loads(block)
+            except json.JSONDecodeError:
+                continue
+            items = [data] if isinstance(data, dict) else data if isinstance(data, list) else []
+            for item in items:
+                offers = item.get("offers") or item.get("Offers") or []
+                if isinstance(offers, dict):
+                    offers = [offers]
+                for offer in offers:
+                    avail = (offer.get("availability") or "").lower()
+                    if "instock" in avail or "onlineonly" in avail or "instoreonly" in avail:
+                        return True
+                    if "outofstock" in avail or "discontinued" in avail or "soldout" in avail:
+                        return False
+    except Exception:
+        pass
+    return None
+
+
 def check_stock(html, in_stock_patterns, out_of_stock_patterns):
+    html_lower = html.lower()
+
+    jsonld_result = check_jsonld_availability(html)
+    if jsonld_result is not None:
+        return jsonld_result
+
     for pat in out_of_stock_patterns:
-        if pat.lower() in html.lower():
+        if pat.lower() in html_lower:
             return False
+
     for pat in in_stock_patterns:
-        if pat.lower() in html.lower():
-            return True
+        pat_lower = pat.lower()
+        if pat_lower not in html_lower:
+            continue
+        idx = html_lower.index(pat_lower)
+        context_start = max(0, idx - 300)
+        context_end = min(len(html_lower), idx + len(pat_lower) + 300)
+        context = html_lower[context_start:context_end]
+        if "disabled" in context or "aria-disabled" in context or "btn--disabled" in context:
+            continue
+        if "recommend" in context or "also like" in context or "similar" in context:
+            continue
+        if "accessori" in context or "bundle" in context:
+            continue
+        return True
+
     return False
 
 

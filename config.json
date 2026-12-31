@@ -22,7 +22,7 @@
         "https://www.argos.co.uk/product/4310817"
       ],
       "in_stock_patterns": ["Add to trolley", "Add to Trolley", "add-to-trolley"],
-      "out_of_stock_patterns": ["Sorry", "out of stock", "unavailable", "Sold out"],
+      "out_of_stock_patterns": ["Sorry", "out of stock", "unavailable", "Sold out", "not available", "notify me", "register interest"],
       "price_pattern": "£(\\d+[,.]?\\d*)"
     },
     {
@@ -33,7 +33,7 @@
         "https://www.currys.co.uk/products/sony-playstation-5-slim-digital-edition-console-379703.html"
       ],
       "in_stock_patterns": ["Add to basket", "Add to Basket", "addToBasket"],
-      "out_of_stock_patterns": ["out of stock", "Out of Stock", "coming soon", "Coming Soon"],
+      "out_of_stock_patterns": ["out of stock", "Out of Stock", "coming soon", "Coming Soon", "currently unavailable", "not currently available", "register your interest", "notify me", "Sorry, this product", "product is unavailable"],
       "price_pattern": "£(\\d+[,.]?\\d*)"
     },
     {
@@ -53,7 +53,7 @@
         "https://www.game.co.uk/playstation-5/consoles"
       ],
       "in_stock_patterns": ["Add to Basket", "Add to basket", "addToBasket", "Buy now"],
-      "out_of_stock_patterns": ["OUT OF STOCK", "Out of Stock", "out of stock", "Sold Out"],
+      "out_of_stock_patterns": ["OUT OF STOCK", "Out of Stock", "out of stock", "Sold Out", "currently unavailable", "not available", "notify me"],
       "price_pattern": "£(\\d+[,.]?\\d*)"
     },
     {
@@ -63,7 +63,7 @@
         "https://direct.playstation.com/en-gb/buy-consoles/playstation-5-console"
       ],
       "in_stock_patterns": ["Add to Cart", "Add to cart", "addToCart"],
-      "out_of_stock_patterns": ["Out of Stock", "out of stock", "Sold Out", "Not Available"],
+      "out_of_stock_patterns": ["Out of Stock", "out of stock", "Sold Out", "Not Available", "currently unavailable", "notify me", "register interest"],
       "price_pattern": "£(\\d+[,.]?\\d*)"
     }
   ]
